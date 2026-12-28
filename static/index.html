@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06070b">
+<title>Radio Musicologos Code | Conversor de audio</title>
+<meta name="description" content="Convierte tu audio a WAV y OGG con velocidad, tono, graves y limitador. Hecho para Roblox.">
+<link rel="icon" href="/static/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/app.js"></script>
+</head>
+<body>
+
+<header class="top">
+  <a class="mark" href="#top" aria-label="Radio Musicologos Code">
+    <img src="/static/logo.png" alt="" width="72" height="44">
+    <span class="mark-name">Radio Musicologos <em>Code</em></span>
+  </a>
+  <div id="health" class="health" role="status"><i></i><span>Conectando</span></div>
+</header>
+
+<section class="hero" id="top">
+  <canvas id="eq" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <img id="logo" class="logo" src="/static/logo.png" alt="Radio Musicologos Roblox" width="1800" height="1102">
+    <h1>Sube la pista.<br>Sale lista para sonar fuerte.</h1>
+    <p class="lead">Convierte cualquier audio a <b>WAV + OGG</b> con velocidad, tono, graves y limitador a tu medida.</p>
+    <div class="hero-cta">
+      <a class="btn big" href="#subir">Subir audio</a>
+      <a class="btn ghost" href="#consola">Abrir la consola</a>
+    </div>
+  </div>
+</section>
+
+<div class="tape" aria-hidden="true">
+  <div class="tape-in">
+    <span>Radio Musicologos Roblox</span><b>✦</b><span>Velocidad 2.3×</span><b>✦</b><span>Graves que pegan</span><b>✦</b><span>WAV + OGG</span><b>✦</b>
+    <span>Radio Musicologos Roblox</span><b>✦</b><span>Velocidad 2.3×</span><b>✦</b><span>Graves que pegan</span><b>✦</b><span>WAV + OGG</span><b>✦</b>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section class="panel" id="consola">
+    <div class="panel-head">
+      <h2>Presets</h2>
+      <p id="presetHint" class="hint" role="status"></p>
+    </div>
+    <div id="pads" class="pads"></div>
+    <div class="mine">
+      <form id="saveForm" class="save-form">
+        <label class="sr" for="presetName">Nombre del preset</label>
+        <input id="presetName" type="text" maxlength="24" placeholder="Nombre para tu preset" autocomplete="off">
+        <button class="btn small" type="submit">Guardar mi mezcla</button>
+      </form>
+      <div id="myPresets" class="chips"></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Mezcla</h2>
+      <div class="head-tools">
+        <label class="check"><input type="checkbox" id="linked"><span>Vincular tono y velocidad</span></label>
+        <button class="btn small ghost" id="resetMix" type="button">Restablecer</button>
+      </div>
+    </div>
+    <div id="strips" class="strips"></div>
+
+    <details class="fine" id="fine">
+      <summary>Ajustes finos y salida</summary>
+      <div class="fine-grid">
+        <div id="fineSliders" class="fine-sliders"></div>
+        <div class="fine-side">
+          <fieldset>
+            <legend>Procesado</legend>
+            <label class="check"><input type="checkbox" id="limit"><span>Limitador a −1 dB</span></label>
+            <label class="check"><input type="checkbox" id="comp"><span>Compresor</span></label>
+            <label class="check"><input type="checkbox" id="norm"><span>Normalizar volumen</span></label>
+            <label class="check"><input type="checkbox" id="reverse"><span>Invertir la pista</span></label>
+            <label class="check"><input type="checkbox" id="mono"><span>Salida mono</span></label>
+          </fieldset>
+          <fieldset>
+            <legend>Formato de salida</legend>
+            <label class="sel">Calidad OGG
+              <select id="q">
+                <option value="96">96 kb/s</option><option value="128">128 kb/s</option><option value="160">160 kb/s</option>
+                <option value="192">192 kb/s</option><option value="224">224 kb/s</option><option value="256">256 kb/s</option><option value="320">320 kb/s</option>
+              </select>
+            </label>
+            <label class="sel">Frecuencia
+              <select id="sr"><option value="48000">48 kHz</option><option value="44100">44.1 kHz</option></select>
+            </label>
+            <label class="sel">Profundidad WAV
+              <select id="bits"><option value="16">16 bits</option><option value="24">24 bits</option></select>
+            </label>
+          </fieldset>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section class="panel dropwrap" id="subir">
+    <label id="drop" for="file">
+      <input id="file" type="file" accept="audio/*,video/mp4,.m4a,.flac,.ogg,.opus,.wav,.mp3,.aac,.wma" multiple aria-label="Seleccionar archivos de audio">
+      <span class="drop-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+      </span>
+      <strong id="dropTitle">Suelta tus pistas aquí</strong>
+      <span class="sub"><u id="pick">Selecciona archivos</u> o arrástralos. Puedes subir varios a la vez.</span>
+      <span class="limits">MP3, WAV, OGG, M4A, FLAC y más. Hasta 50 MiB y 8 min por pista.</span>
+    </label>
+
+    <div class="summary" id="summary">
+      <div><small>Velocidad</small><strong id="sSpeed">1×</strong></div>
+      <div><small>Tono</small><strong id="sPitch">0 st</strong></div>
+      <div><small>Ganancia</small><strong id="sGain">0 dB</strong></div>
+      <div><small>Graves</small><strong id="sBass">0 dB</strong></div>
+      <div><small>Limitador</small><strong id="sLimit" class="on">Activo</strong></div>
+      <button type="button" class="roblox" id="sRoblox" title="Copiar Roblox Speed">
+        <small>Roblox Speed</small><strong id="sRb">1</strong>
+      </button>
+    </div>
+  </section>
+
+  <section class="panel book">
+    <div class="panel-head">
+      <h2>Cola de emisión <span id="count" class="badge">0</span></h2>
+      <span id="logState" class="hint" role="status">Sin actividad</span>
+    </div>
+    <div id="empty" class="empty">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <strong>Todavía no hay pistas</strong>
+      <p>Sube un audio y aquí aparecen sus enlaces de descarga en WAV y OGG.</p>
+    </div>
+    <div id="list" role="log" aria-label="Conversiones de esta sesión"></div>
+  </section>
+
+  <footer class="foot">
+    <span>Se procesa en el servidor. Descarga tus archivos antes de recargar o cerrar la pestaña.</span>
+    <span class="foot-v">Radio Musicologos Code v1.0</span>
+  </footer>
+</main>
+
+<template id="entry">
+  <article class="entry">
+    <div class="e-top">
+      <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm11-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg></span>
+      <div class="e-info">
+        <strong class="name"></strong>
+        <div class="e-meta"><time></time><span class="size"></span><span class="state"></span></div>
+      </div>
+      <button class="x" type="button" aria-label="Quitar de la cola" title="Quitar">×</button>
+    </div>
+    <div class="bar" hidden><i></i></div>
+    <div class="body" hidden>
+      <canvas class="wave" width="900" height="110" aria-hidden="true"></canvas>
+      <div class="chips data"></div>
+      <div class="ab">
+        <div class="seg" role="group" aria-label="Qué escuchar">
+          <button type="button" data-src="out" class="on">Procesado</button>
+          <button type="button" data-src="in">Original</button>
+        </div>
+        <audio class="listen" controls preload="none"></audio>
+      </div>
+      <div class="e-foot">
+        <div class="e-names"><span class="outname"></span><small class="fmt"></small></div>
+        <div class="links">
+          <button type="button" class="btn small ghost redo">Reprocesar con la mezcla actual</button>
+          <a class="btn small wav" download>Descargar WAV</a>
+          <a class="btn small ogg" download>Descargar OGG</a>
+        </div>
+      </div>
+    </div>
+    <p class="error" hidden></p>
+  </article>
+</template>
+
+</body>
+</html>
